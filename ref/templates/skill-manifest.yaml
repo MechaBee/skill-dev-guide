@@ -1,0 +1,49 @@
+# [Skill Name] Manifest
+
+skill_id: [skill-name]
+version: "1.0"
+status: beta  # beta | active | deprecated
+
+description: |
+  One paragraph describing what this skill does and its primary use case.
+
+capabilities:
+  capability_name:
+    description: One-line description of capability
+    instruction_file: capabilities/capability-name.md
+    required_params:
+      - workspace_id
+      - param1
+    optional_params:
+      - param2
+      - param3
+    trigger_patterns:
+      - "pattern.*to.*match"
+      - "alternate.*pattern"
+    # Optional: hooks after creation
+    # post_creation_hooks:
+    #   - validate_something
+
+required_tools:
+  - workspace_read_operations
+  - workspace_write_operations
+  # Add other required tools
+
+optional_tools:
+  - system_guides_read_operations
+  # Add optional tools
+
+# Optional: sub-agents
+# useful_sub_agents:
+#   - content_processor
+
+workspace_paths:
+  output_folder: "/campaigns/[campaign-name]/content-assets/[type]/"
+  # Add other standard paths
+
+validation_rules:
+  supported_formats:
+    - format-a
+    - format-b
+  # Add other validation rules
+  # Keep all validation here, NOT in capability docs
